@@ -1,26 +1,235 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-page: #f7f7f7;
+  --ink: #0b0b0b;
+  --body-grey: #686768;
+  --stat-label: #3e3e3f;
+  --eyebrow: #4b6376;
+  --navy: #0b2545;
+  --navy-hover: #14355e;
+  --divider: #e4e2e3;
+  --white: #ffffff;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg-page);
+  --color-foreground: var(--ink);
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-page);
+  color: var(--ink);
+  overflow-x: clip;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+/* Typography utilities matching design tokens */
+.section-eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--eyebrow);
+  line-height: 1.2;
+}
+
+.section-headline {
+  font-size: clamp(30px, 2.8vw, 40px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+  color: var(--ink);
+}
+
+.section-body {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--body-grey);
+}
+
+/* Primary pill button */
+.btn-navy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: var(--navy);
+  color: var(--white);
+  font-size: 16px;
+  font-weight: 500;
+  height: 46px;
+  padding-inline: 24px;
+  border-radius: 9999px;
+  transition: background-color 200ms var(--ease-out), transform 140ms var(--ease-out);
+}
+
+.btn-navy:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) {
+  .btn-navy:hover {
+    background-color: var(--navy-hover);
+  }
+}
+
+.btn-white {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: var(--white);
+  color: var(--navy);
+  font-size: 16px;
+  font-weight: 500;
+  height: 46px;
+  padding-inline: 24px;
+  border-radius: 9999px;
+  transition: background-color 200ms var(--ease-out), transform 140ms var(--ease-out);
+}
+
+.btn-white:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) {
+  .btn-white:hover {
+    background-color: #eef2f6;
+  }
+}
+
+/* Hero entrance animation (CSS only, once) */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-fade-up {
+  animation: heroFadeUp 560ms var(--ease-out) both;
+}
+
+.hero-delay-1 {
+  animation-delay: 60ms;
+}
+
+.hero-delay-2 {
+  animation-delay: 120ms;
+}
+
+.hero-delay-3 {
+  animation-delay: 180ms;
+}
+
+/* Scroll reveal (visible without JS; enhanced when JS marks off-screen items) */
+[data-reveal] {
+  transition: opacity 520ms var(--ease-out), transform 520ms var(--ease-out);
+}
+
+[data-reveal="hidden"] {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+[data-reveal="visible"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hero glass card hover (pointer devices only) */
+.hero-glass-card {
+  background: rgba(20, 40, 60, 0.35);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 10px;
+  transition: background-color 200ms var(--ease-out), transform 140ms var(--ease-out);
+}
+
+.hero-glass-card:active {
+  transform: scale(0.97);
+}
+
+.hero-glass-arrow {
+  transition: transform 200ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  .hero-glass-card:hover {
+    background: rgba(20, 40, 60, 0.48);
+  }
+  .hero-glass-card:hover .hero-glass-arrow {
+    transform: translateX(3px);
+  }
+}
+
+/* Program card hover (pointer devices only) */
+.program-card-img {
+  transition: transform 400ms var(--ease-out);
+}
+
+.program-card-arrow {
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  .program-card:hover .program-card-img {
+    transform: scale(1.04);
+  }
+  .program-card:hover .program-card-arrow {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Focus ring */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 2px;
+}
+
+.focus-light:focus-visible {
+  outline-color: var(--white);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-fade-up {
+    animation: none;
+  }
+  [data-reveal],
+  [data-reveal="hidden"],
+  [data-reveal="visible"] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .program-card-img,
+  .program-card-arrow,
+  .hero-glass-card,
+  .hero-glass-arrow,
+  .btn-navy,
+  .btn-white {
+    transition: none;
+  }
 }
